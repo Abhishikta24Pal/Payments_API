@@ -85,3 +85,8 @@ app/main.py            API, idempotency logic, webhook verification
 tests/test_payments.py 8 tests (success, duplicate, conflict, retry, webhook valid/invalid/tampered)
 .github/workflows/     CI: runs pytest on every push
 ```
+
+## Manual verification (Stripe test mode)
+
+Ran the API locally with a Stripe test key and sent the same request twice with the same `Idempotency-Key`.
+Both responses returned the same PaymentIntent ID, and the Stripe Dashboard showed exactly one payment.
